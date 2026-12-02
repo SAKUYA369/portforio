@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html lang="ja"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1, viewport-fit=cover" name="viewport"/><meta content="#dffcff" name="theme-color"/><title>WAKE UP ART ORACLE｜全10枚 完成版</title><style>
+:root{color-scheme:light;font-family:"Hiragino Mincho ProN","Yu Mincho",serif;color:#503256}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;overflow-x:hidden;background:#def9ff}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background-image:url("assets/befdf0b23822.webp");background-position:center;background-size:cover;background-repeat:no-repeat}
+body:after{content:"✧       ·       ✦       ·       ✧";position:fixed;top:10%;left:0;width:100%;text-align:center;z-index:-1;color:#ffffffcc;letter-spacing:25px;font-size:18px;pointer-events:none}
+a{color:inherit}.panel{width:100%;min-height:100svh;margin:auto;padding:28px 16px 45px;display:flex;flex-direction:column;align-items:center;text-align:center;max-width:490px;scroll-margin-top:0}
+body:has(.panel:target) .panel:not(:target){display:none}
+.brand{font:12px/2 Georgia,serif;color:#684968;letter-spacing:.19em;white-space:nowrap;max-width:100%}.glow{font-size:27px;color:#bc8a42;margin:15px 0 18px;text-shadow:0 0 12px white}
+h1{font-size:clamp(21px,5.6vw,29px);line-height:1.6;font-weight:400;margin:0 0 13px;white-space:nowrap;letter-spacing:-.03em}
+.sub{font-size:14px;line-height:2.1;margin:0;color:#735b77}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:100%;margin:38px 0 12px}
+.choice{display:block;min-width:0;border-radius:11px;box-shadow:0 8px 18px #bd65a76c;overflow:hidden;border:2px solid #fff8;transform:translateZ(0);text-decoration:none}
+.choice img{display:block;width:100%;aspect-ratio:230 / 363;object-fit:cover}.choice:active{transform:scale(1.05)}.note{color:#684a73;font-size:14px;margin:16px 0 3px}.small{font-size:12px;color:#806c80;line-height:1.9}.foot{margin-top:auto;padding-top:45px;font:10px Georgia,serif;letter-spacing:.13em;color:#805a88}
+.art{display:block;width:min(80%,320px);aspect-ratio:1;margin:30px auto 24px;border:7px solid #fff7ed;border-radius:50%;object-fit:cover;box-shadow:0 12px 35px #c36a9999;outline:1px solid #d0a652}
+.action{display:inline-block;margin:25px 0 12px;border-radius:50px;padding:14px 28px;border:1px solid #cf9fa9;background:#fff9f4d9;text-decoration:none;font-size:15px;color:#704d6e;box-shadow:0 6px 20px #d88eaf59}
+.back{font-size:13px;text-underline-offset:5px;margin:8px 0;color:#76597e}.front{display:block;width:min(78%,280px);max-height:50vh;object-fit:contain;margin:22px auto 17px;border-radius:12px;box-shadow:0 12px 30px #b56f9f66}
+.message{width:100%;padding:23px 20px;border:1px solid #fff;border-radius:17px;background:#fffef9e8;box-shadow:0 12px 30px #da95b35c}.message h2{font-size:20px;color:#8b5b35;font-weight:400;line-height:1.6}.message p{font-size:15px;line-height:2.1}
+@media(max-width:350px){.panel{padding-left:10px;padding-right:10px}.cards{gap:7px}.brand{font-size:10px}h1{font-size:21px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Card-reveal scene: entirely CSS so it works without JS in iPhone file previews. */
+.reveal-scene{justify-content:center;gap:14px;min-height:100svh}
+.reveal-scene .brand{position:absolute;top:26px;left:0;right:0}
+.reveal-title{font-size:clamp(21px,5.4vw,28px);font-weight:400;line-height:1.65;margin:0 0 18px}
+.reveal-stage{width:min(66vw,280px);aspect-ratio:230/363;perspective:1100px;filter:drop-shadow(0 16px 18px #a96ba05a)}
+.reveal-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:translateY(16px) rotateY(0deg) scale(.94);animation:oracle-turn 2.1s cubic-bezier(.25,.75,.25,1) .25s both}
+.reveal-side{position:absolute;inset:0;border:3px solid #fff9ed;border-radius:13px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 10px 35px #c67ca16b}
+.reveal-side img{width:100%;height:100%;object-fit:cover;display:block}
+.reveal-front{transform:rotateY(180deg)}
+.reveal-caption{min-height:46px;margin:10px 0 0;font-size:14px;color:#705274;line-height:2}
+.reveal-next{margin:8px 0 0}
+@keyframes oracle-turn{0%{transform:translateY(18px) rotateY(0deg) scale(.94);opacity:.65}22%{transform:translateY(-17px) rotateY(0deg) scale(1.025);opacity:1}72%{transform:translateY(-22px) rotateY(180deg) scale(1.04)}100%{transform:translateY(0) rotateY(180deg) scale(1)}}
+@media(prefers-reduced-motion:reduce){.reveal-card{animation:none;transform:rotateY(180deg)}}
+
+/* Card face is a complete designed tarot/oracle card; keep it fully visible. */
+.reveal-side img {object-fit:contain; background:#fffefa;}
+.reveal-title{position:relative;z-index:1;}
+</style><style>
+/* v2: preserve every brushstroke, whatever the artwork's proportions */
+.panel:has(> img.art){justify-content:center; padding-top:22px; padding-bottom:28px;}
+.panel:has(> img.art) .glow{margin:4px 0 9px;}
+.panel:has(> img.art) h1{margin-bottom:3px;}
+.panel img.art{
+ display:block; width:auto; max-width:min(92vw,440px); height:auto;
+ max-height:min(64svh,700px); aspect-ratio:auto;
+ object-fit:contain; object-position:center;
+ border:0; border-radius:0; outline:0;
+ margin:18px auto 12px; box-shadow:0 12px 30px #b9669d40;
+}
+.panel:has(> img.art) .sub{line-height:1.8;}
+.panel:has(> img.art) .action{margin:14px 0 7px;}
+/* The original animation ran while a hidden scene was loading.
+   Only attach the animation when its scene is actually selected. */
+.reveal-card{animation:none;transform:translateY(0) rotateY(180deg) scale(1);}
+.reveal-scene:target .reveal-card{animation:oracle-turn 2.1s cubic-bezier(.25,.75,.25,1) .12s both;}
+@media(prefers-reduced-motion:reduce){.reveal-scene:target .reveal-card{animation:none;transform:rotateY(180deg)}}
+@media(max-height:700px){.panel img.art{max-height:56svh;margin:10px auto;}.panel:has(> img.art) .glow{display:none}}
+</style><style>
+/* v3 artwork-first viewer: no round mask, no object-fit cover, no cropping */
+section[id^="art-"]{min-height:100svh; padding:24px 12px 44px;}
+section[id^="art-"] .panel{width:100%; max-width:680px; padding:16px 6px 24px;}
+section[id^="art-"] img.art{
+  display:block !important;
+  width:auto !important;
+  height:auto !important;
+  max-width:min(94vw,620px) !important;
+  max-height: min(66svh,760px) !important;
+  object-fit:contain !important;
+  object-position:center !important;
+  border:none !important;
+  border-radius:0 !important;
+  clip-path:none !important;
+  aspect-ratio:auto !important;
+  box-shadow:none !important;
+  margin:12px auto 18px !important;
+}
+@supports (height:1dvh){section[id^="art-"] img.art{max-height:min(66dvh,760px) !important;}}
+section[id^="art-"] .panel h1{font-size:clamp(23px,5.3vw,32px);}
+section[id^="art-"] .sub{font-size:clamp(14px,3.5vw,19px);}
+/* On shorter phones reduce overhead so image can be the centerpiece */
+@media(max-height:720px){section[id^="art-"] .glow{display:none}section[id^="art-"] img.art{max-height:60svh !important}}
+</style><style>
+/* v4: Original work appears to float on the beloved rainbow atmosphere. */
+#art-1 img.art {
+  width:min(94vw,580px) !important;
+  max-width:94vw !important;
+  max-height:65svh !important;
+  height:auto !important;
+  background:transparent !important;
+  border:none !important;
+  box-shadow: 0 16px 34px rgba(63,35,95,.12) !important;
+  border-radius:0 !important;
+  object-fit:contain !important;
+  clip-path:none !important;
+  filter: drop-shadow(0 16px 24px rgba(59,56,95,.17));
+  margin:12px auto 20px !important;
+}
+/* use filter shadow instead of a rectangular shadow around transparent pixels */
+#art-1 img.art {box-shadow:none !important;}
+@media(max-width:430px) {#art-1 img.art {width:94vw !important;}}
+</style><style>
+/* 12 works: full paintings in native proportions, no white surround */
+section[id^="art-"] img.art {background:transparent!important;border:none!important;box-shadow:none!important;clip-path:none!important;object-fit:contain!important;filter:drop-shadow(0 13px 21px #45366a33);max-width:93vw!important;max-height:63svh!important;width:auto!important;height:auto!important;border-radius:0!important}
+section[id^="msg-"] img.front {object-fit:contain!important;max-height:49svh!important}
+section[id^="home"] .cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;max-width:630px;margin-left:auto;margin-right:auto}
+section[id^="home"] .choice {min-width:0}
+section[id^="home"] .choice img{width:100%;height:auto;display:block}
+@media(max-width:430px){section[id^="home"] .cards{gap:7px}section[id^="art-"] img.art{max-width:94vw!important}}
+</style><style>
+section[id^="art-"] img.art {
+ display:block!important;
+ width:auto!important;
+ max-width:calc(100vw - 28px)!important;
+ max-height:min(64svh,750px)!important;
+ height:auto!important;
+ margin:14px auto 18px!important;
+ background:none!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ clip-path:none!important;
+ object-fit:contain!important;
+ filter:drop-shadow(0 9px 16px rgba(67,41,95,.19))!important;
+}
+</style><style id="shuffle-style">
+#home .cards[data-count="2"]{grid-template-columns:repeat(2,minmax(0,145px));justify-content:center}
+#home .cards[data-count="1"]{grid-template-columns:minmax(0,150px);justify-content:center}
+#home .choice[hidden]{display:none!important}
+#shuffle-status{font-size:12px;color:#795d80;margin:8px 0 0;line-height:1.6}
+#reset-deck{border:0;background:none;color:#825b88;text-decoration:underline;text-underline-offset:4px;font:12px 'Hiragino Mincho ProN',serif;cursor:pointer;margin:6px 0}
+</style><style>
+html:not(.js-ready) #home .cards {pointer-events:none;opacity:.55}
+html:not(.js-ready) #shuffle-status {background:#fff6f8de;border:1px solid #ce94a6;border-radius:14px;padding:12px;font-weight:bold;line-height:1.8}
+html:not(.js-ready) #reset-deck {display:none}
+</style><style id="reveal-heading-fix">
+/* Keep the brand in the normal document flow. Its previous absolute positioning
+   was relative to the page rather than the card scene, causing overlap on iPhone. */
+.panel.reveal-scene {
+  position: relative;
+  justify-content: center;
+  gap: 0;
+  padding: max(28px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
+  min-height: 100svh;
+}
+.panel.reveal-scene > .brand {
+  position: static !important;
+  display: block;
+  width: 100%;
+  margin: 0 0 20px !important;
+  font-size: clamp(10px, 2.8vw, 12px);
+  line-height: 1.6;
+  letter-spacing: .19em;
+  white-space: nowrap;
+}
+.panel.reveal-scene > .reveal-title {
+  position: static !important;
+  width: 100%;
+  margin: 0 0 22px !important;
+  font-size: clamp(21px, 5.3vw, 27px);
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.panel.reveal-scene > .reveal-stage {
+  flex-shrink: 0;
+  width: min(65vw, 255px);
+}
+.panel.reveal-scene > .reveal-caption {margin: 24px 0 8px; min-height: 26px;}
+.panel.reveal-scene > .reveal-next {margin: 12px 0 6px;}
+@media(max-height: 680px){
+  .panel.reveal-scene {justify-content: flex-start;}
+  .panel.reveal-scene > .brand {margin-bottom: 12px !important;}
+  .panel.reveal-scene > .reveal-title {margin-bottom: 14px !important;}
+  .panel.reveal-scene > .reveal-stage {width: min(52vw, 200px);}
+  .panel.reveal-scene > .reveal-caption {margin-top: 14px;}
+}
+</style><style>body:not(:has(.panel:target)) .panel:not(#home){display:none} .message p{white-space:pre-line;overflow-wrap:anywhere} .message h2{overflow-wrap:anywhere} .panel{max-width:560px} .brand{white-space:normal} .reveal-stage{aspect-ratio:2/3} .reveal-side img{object-fit:contain} .front{max-height:60svh!important} .choice:focus-visible,.action:focus-visible{outline:3px solid #9e6da9;outline-offset:4px}</style></head><body><section class="panel" id="home"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>感じることから、はじまる。</h1><p class="sub">今、惹かれる一枚を。<br/>考えずに、ただ感じて。</p><div class="cards"><a aria-label="1番目のカードを選ぶ" class="choice" href="#flip-1"><img alt="1枚目のオラクルカードの裏面" src="assets/fc28972bd830.webp"/></a><a aria-label="2番目のカードを選ぶ" class="choice" href="#flip-2"><img alt="2枚目のオラクルカードの裏面" src="assets/b77ae86009d0.webp"/></a><a aria-label="3番目のカードを選ぶ" class="choice" href="#flip-3"><img alt="3枚目のオラクルカードの裏面" src="assets/5a07b345b3fc.webp"/></a></div><p aria-live="polite" id="shuffle-status">シャッフル準備中… この表示のままなら、ファイルプレビューではシャッフルが動いていません。Safariで公開版を開いてください。</p><button id="reset-deck" type="button">別の3枚にシャッフル</button><p class="note">気になるカードに触れてみて ✨</p><p class="small">正解はなく、感じ方も自由。</p><div class="foot">ART × INTUITION × YOUR INNER WORLD</div></section><section class="panel reveal-scene" id="flip-1"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="選んだカードの表面" src="assets/22070967ef47.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-1">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-1"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="Bloom — 背景を透過した原画" class="art" decoding="sync" loading="eager" src="assets/18010508d934.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-1">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-1"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Bloomのカード" class="front" src="assets/22070967ef47.webp"/><div class="message"><h2>もう、咲いていい。</h2><p>何も証明しなくていい。心に生まれた「やってみたい」を感じて。今日のあなたの色を、ひとつ表現しよう。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-2"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/b77ae86009d0.webp"/></div><div class="reveal-side reveal-front"><img alt="選んだカードの表面" src="assets/3775960bc48b.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-2">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-2"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="Fresh Green — 原画のみ（白背景透過）" class="art" decoding="sync" loading="eager" src="assets/80ae41676aa6.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-2">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-2"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Fresh Greenのカード" class="front" src="assets/3775960bc48b.webp"/><div class="message"><h2>きれい、が身体に広がる。</h2><p>青い空と、光を受ける新緑。「きれいだなぁ」と心が震える。今ここに生まれた喜びを、そのまま味わってみよう。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-3"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/5a07b345b3fc.webp"/></div><div class="reveal-side reveal-front"><img alt="選んだカードの表面" src="assets/ef96afb5e8c5.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-3">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-3"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="Inner Flame — 作品部分（カード枠を除外）" class="art" decoding="sync" loading="eager" src="assets/b740f1364e8e.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-3">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-3"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Inner Flameのカード" class="front" src="assets/ef96afb5e8c5.webp"/><div class="message"><h2>静けさの底で、炎が灯る。</h2><p>海底のような静けさの奥で、内側のエネルギーがじんわり湧く。その小さな熱を、今、感じてみよう。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-4"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="Well-being／生命の安らぎ" src="assets/6a06f4b2eb88.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-4">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-4"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="作品 04 原画" class="art" decoding="sync" loading="eager" src="assets/4327f3e59ce3.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-4">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-4"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Well-being／生命の安らぎ" class="front" src="assets/6a06f4b2eb88.webp"/><div class="message"><h2>わたしの中心に還る。</h2><p>外へ向けていた意識を、
+そっと自分の内側へ。
+
+お腹の奥で巡る生命を感じる。
+
+何かを足さなくても、
+何者かにならなくても、
+ただ存在することの心地よさ。
+
+幸せを探しにいかなくても、
+生命そのものに安らぎがある。
+
+わたしの中心は、
+いつでも還れる場所。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-5"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="Life Burst／生命の躍動" src="assets/1568009bf1e9.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-5">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-5"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="作品 05 原画" class="art" decoding="sync" loading="eager" src="assets/e189a16b45b9.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-5">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-5"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Life Burst／生命の躍動" class="front" src="assets/1568009bf1e9.webp"/><div class="message"><h2>わたしの中のいのちが踊り出す。</h2><p>胸の奥から、喜びが弾ける。
+
+生きていることそのものが、
+こんなにも喜びに満ちている。
+
+何か特別なことがなくても、
+生命は歌い、踊り、輝いている。
+
+その歓喜に身を委ねてみよう。
+
+わたしという生命が、
+自由に表現されていく。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-6"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="Self Embrace／私を抱きしめる" src="assets/12fda4052e39.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-6">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-6"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="作品 06 原画" class="art" decoding="sync" loading="eager" src="assets/cd22d7ab6671.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-6">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-6"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Self Embrace／私を抱きしめる" class="front" src="assets/12fda4052e39.webp"/><div class="message"><h2>どんなあなたも赦していい。</h2><p>ちゃんとしなくてもいい。
+強くあろうとしなくてもいい。
+
+どんな感情も、どんな私も、
+ここにいていい。
+
+自分を変えようとする手を、
+そっと緩めてみる。
+
+背中から肩へ、
+身体の奥に優しさが染み渡る。
+
+自分をまるごと抱きしめたとき、
+身体の奥の力がスッと抜けていく。
+
+私は、私のままでいていい。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-7"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="Expansion／生命の解放" src="assets/5468958b01c0.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-7">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-7"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="作品 07 原画" class="art" decoding="sync" loading="eager" src="assets/409386cb7311.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-7">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-7"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Expansion／生命の解放" class="front" src="assets/5468958b01c0.webp"/><div class="message"><h2>弾けろ、わたしの宇宙。</h2><p>もう、小さくまとまらなくていい。
+
+わたしの中に溢れるエネルギーを、
+思いっきり世界に放っていい。
+
+回って、弾けて、広がって。
+
+誰かに合わせて、
+自分の輝きを弱めなくていい。
+
+生命が望むままに、
+自由に、大胆に、鮮やかに。
+
+わたしという宇宙を、
+どこまでも広げていこう。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-8"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="Joy Spark／生命のお祭り" src="assets/c7b5718f4de1.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-8">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-8"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="作品 08 原画" class="art" decoding="sync" loading="eager" src="assets/09981c2155af.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-8">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-8"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Joy Spark／生命のお祭り" class="front" src="assets/c7b5718f4de1.webp"/><div class="message"><h2>生きているって、お祭りだ！</h2><p>わーい！
+嬉しい！楽しい！大好き！
+
+喜びに理由なんていらない。
+
+胸の奥から湧き上がる歓喜を、
+思いっきり味わっていい。
+
+笑って、踊って、はしゃいで。
+子どものように無邪気に。
+
+幸せになるために生きるのではなく、
+生きている喜びを遊び尽くす。
+
+今日は、わたしという生命のお祭り。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-9"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="As I Am／ありのままの私" src="assets/589e0f611381.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-9">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-9"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="作品 09 原画" class="art" decoding="sync" loading="eager" src="assets/da768784663e.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-9">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-9"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="As I Am／ありのままの私" class="front" src="assets/589e0f611381.webp"/><div class="message"><h2>自分であることに、くつろぐ。</h2><p>誰かになろうとしなくていい。
+もっと素敵になろうとしなくていい。
+
+お腹の奥をゆるめて、
+今ここにある生命を感じる。
+
+花が花として咲くように、
+風が風として吹くように。
+
+わたしは、わたしとして
+ここに在ればいい。
+
+そのままの自分で、
+心地よく生きていい。
+
+あぁ、わたしであるって、
+なんて心地いいんだろう。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><section class="panel reveal-scene" id="flip-10"><div class="brand">WAKE UP ART ORACLE</div><h2 class="reveal-title">あなたが選んだ一枚 ✧</h2><div class="reveal-stage"><div class="reveal-card"><div class="reveal-side reveal-back"><img alt="オラクルカードの裏面" src="assets/fc28972bd830.webp"/></div><div class="reveal-side reveal-front"><img alt="Inner Sun／内なる太陽" src="assets/afef4a6e62d3.webp"/></div></div></div><p class="reveal-caption">ゆっくり、ひらいていく。</p><a class="action reveal-next" href="#art-10">アートを感じる ✧</a><a class="back" href="#home">カード選択に戻る</a></section><section class="panel" id="art-10"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>ただ、感じる。</h1><p class="sub">言葉にしなくても、いい。</p><img alt="作品 10 原画" class="art" decoding="sync" loading="eager" src="assets/4e2a8a300a72.webp"/><p class="sub">今、どんな感覚がある？<br/>好きなだけ、眺めてみてね。</p><a class="action" href="#msg-10">メッセージを見る ✧</a><a class="back" href="#home">別のカードを選ぶ</a></section><section class="panel" id="msg-10"><div class="brand">WAKE UP ART ORACLE</div><div class="glow">✧</div><h1>今、出会ったアート。</h1><img alt="Inner Sun／内なる太陽" class="front" src="assets/afef4a6e62d3.webp"/><div class="message"><h2>わたしの中の太陽が輝き出す。</h2><p>胸の奥にある熱は、
+消すものじゃない。
+
+喉の奥にある想いは、
+閉じ込めるものじゃない。
+
+あなたの中には、
+生きる力そのもののような
+熱くて、明るい光がある。
+
+その情熱は、
+誰かと比べるためのものではなく、
+あなたという生命を輝かせる火。
+
+虹のように多彩に、
+太陽のように力強く。
+
+わたしの中の火を、
+もう隠さなくていい。</p></div><a class="action" href="#home">もう一度、カードを選ぶ ✧</a></section><script>
+(function(){
+  'use strict';
+  const TOTAL = 10;
+  const cards = Array.from(document.querySelectorAll('#home .choice'));
+  const status = document.getElementById('shuffle-status');
+  const shuffleButton = document.getElementById('reset-deck');
+  if(cards.length !== 3 || !status || !shuffleButton) return;
+  let previous = [];
+  let current = [];
+  let previousHash = location.hash || '#home';
+  function randomThree(){
+    const pool = Array.from({length:TOTAL},(_,i)=>i+1);
+    for(let i=pool.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [pool[i],pool[j]]=[pool[j],pool[i]];
+    }
+    return pool.slice(0,3);
+  }
+  function shuffle(){
+    let next=randomThree();
+    // Keep each selection genuinely random, but avoid presenting the exact
+    // same three cards in the exact same positions on consecutive rounds.
+    for(let tries=0; tries<6 && next.every(id=>previous.includes(id));tries++){
+      next=randomThree();
+    }
+    previous=next.slice();
+    current=next;
+    cards.forEach((card,i)=>{
+      card.setAttribute('href','#flip-'+current[i]);
+      card.dataset.artId=String(current[i]);
+    });
+    status.textContent='10作品からランダムに3枚 ✧ 直感で選んでね';
+    document.documentElement.classList.add('js-ready');
+  }
+  shuffleButton.addEventListener('click',shuffle);
+  window.addEventListener('hashchange',()=>{
+    const now=location.hash||'#home';
+    if(now==='#home' && previousHash!=='#home') shuffle();
+    previousHash=now;
+  });
+  window.addEventListener('pageshow',e=>{
+    if(e.persisted && (!location.hash||location.hash==='#home'))shuffle();
+  });
+  shuffle();
+})();
+</script><script>window.addEventListener('hashchange',()=>{window.scrollTo(0,0)});</script></body></html>

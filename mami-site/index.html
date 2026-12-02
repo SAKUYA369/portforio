@@ -602,6 +602,11 @@
         text-align: center;
         background: #faf8f2;
         border-bottom: 1px solid #0b19351a;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
       }
       .portfolio-entry a {
         display: inline-flex;
@@ -1682,11 +1687,134 @@
         }
       }
     </style>
+    <style>
+      /* WAKE UP ART ORACLE: keep the site's playful color language while
+         introducing the softer, intuitive atmosphere of the cards. */
+      .oracle-showcase {
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 18% 20%, #ffffffcc 0 7%, transparent 22%),
+          radial-gradient(circle at 84% 78%, #f52b9130 0 8%, transparent 26%),
+          linear-gradient(135deg, #dff8ff 0%, #f9e5f2 52%, #fff4ca 100%);
+        color: #503256;
+      }
+      .oracle-inner {
+        position: relative;
+        z-index: 1;
+        display: grid;
+        grid-template-columns: minmax(210px, 330px) minmax(0, 1fr);
+        gap: clamp(36px, 7vw, 78px);
+        align-items: center;
+        max-width: 1080px;
+        margin: auto;
+        padding: clamp(74px, 9vw, 116px) 28px;
+      }
+      .oracle-card-wrap {
+        position: relative;
+        width: min(100%, 290px);
+        margin: auto;
+      }
+      .oracle-card-wrap:before {
+        content: "✧";
+        position: absolute;
+        z-index: 2;
+        right: -28px;
+        top: -28px;
+        display: grid;
+        place-items: center;
+        width: 68px;
+        height: 68px;
+        border: 2px solid #503256;
+        border-radius: 50%;
+        background: #fff8de;
+        color: #bc8a42;
+        font-size: 31px;
+        box-shadow: 6px 7px 0 #503256;
+      }
+      .oracle-card-preview {
+        display: block;
+        width: 100%;
+        border: 3px solid #fffaf0;
+        border-radius: 17px;
+        box-shadow: 13px 15px 0 #503256;
+        transform: rotate(-2deg);
+      }
+      .oracle-kicker {
+        color: #a9276b;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.3em;
+      }
+      .oracle-copy h2 {
+        margin: 16px 0 18px;
+        font-family: Georgia, "Noto Serif JP", serif;
+        font-size: clamp(42px, 6vw, 72px);
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: 0.05em;
+      }
+      .oracle-copy p {
+        margin: 0 0 29px;
+        font-family: "Noto Serif JP", serif;
+        font-size: clamp(15px, 2vw, 19px);
+        line-height: 2;
+      }
+      .oracle-open {
+        background: #f52b91;
+        border-color: #503256;
+        box-shadow: 5px 6px 0 #503256;
+      }
+      .desktop-oracle {
+        display: none;
+      }
+      @media (min-width: 801px) {
+        .desktop-oracle {
+          display: block;
+          max-width: 864px;
+          margin: 0 auto;
+        }
+        .desktop-oracle .oracle-inner {
+          grid-template-columns: 260px 1fr;
+          padding: 75px 55px;
+        }
+      }
+      @media (max-width: 800px) {
+        .mobile-oracle {
+          display: block;
+        }
+        .oracle-inner {
+          display: block;
+          padding: 76px 24px 84px;
+        }
+        .oracle-card-wrap {
+          width: min(64vw, 280px);
+          margin: 0 auto 55px;
+        }
+        .oracle-copy {
+          text-align: center;
+        }
+        .oracle-copy h2 {
+          font-size: clamp(40px, 12vw, 62px);
+        }
+        .oracle-open {
+          width: min(100%, 330px);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .oracle-card-preview {
+          transform: none;
+        }
+      }
+    </style>
   </head>
   <body>
     <aside class="portfolio-entry" aria-label="作品と展示のポートフォリオ">
       <a href="portfolio/"
         ><strong>PORTFOLIO</strong><span>作品と展示を見る ↗</span></a
+      >
+      <a href="oracle/"
+        ><strong>ORACLE</strong><span>今の一枚をひく ✧</span></a
       >
     </aside>
     <div class="desktop-design" aria-label="MAMI アーティストサイト PC版">
@@ -1853,6 +1981,30 @@
           </p>
           <a class="music-button lyric-open" href="lyric-book/"
             >LYRIC BOOKを読む</a
+          >
+        </div>
+      </div>
+    </section>
+    <section
+      class="oracle-showcase desktop-oracle"
+      aria-labelledby="desktop-oracle-title"
+    >
+      <div class="oracle-inner">
+        <div class="oracle-card-wrap">
+          <img
+            class="oracle-card-preview"
+            src="oracle/assets/22070967ef47.webp"
+            alt="WAKE UP ART ORACLEのBloomカード"
+          />
+        </div>
+        <div class="oracle-copy">
+          <div class="oracle-kicker">06 / WAKE UP ART ORACLE</div>
+          <h2 id="desktop-oracle-title">感じる一枚を。</h2>
+          <p>
+            全10枚のアートから、今のあなたが惹かれる一枚を。<br />シャッフルして、考えずに、ただ感じて。
+          </p>
+          <a class="music-button oracle-open" href="oracle/"
+            >カードをひく ✧</a
           >
         </div>
       </div>
@@ -2054,8 +2206,34 @@
           </div>
         </div>
       </section>
+      <section
+        class="oracle-showcase mobile-oracle"
+        id="oracle"
+        aria-labelledby="oracle-title"
+      >
+        <div class="oracle-inner">
+          <div class="oracle-card-wrap">
+            <img
+              class="oracle-card-preview"
+              src="oracle/assets/22070967ef47.webp"
+              alt="WAKE UP ART ORACLEのBloomカード"
+              loading="lazy"
+            />
+          </div>
+          <div class="oracle-copy">
+            <div class="oracle-kicker">06 / WAKE UP ART ORACLE</div>
+            <h2 id="oracle-title">感じる一枚を。</h2>
+            <p>
+              全10枚のアートから、今のあなたが惹かれる一枚を。<br />シャッフルして、考えずに、ただ感じて。
+            </p>
+            <a class="music-button oracle-open" href="oracle/"
+              >カードをひく ✧</a
+            >
+          </div>
+        </div>
+      </section>
       <section class="contact" id="contact">
-        <div class="section-label">06 / LET'S CONNECT</div>
+        <div class="section-label">07 / LET'S CONNECT</div>
         <h2>地球で、一緒に遊ぼうぜ！</h2>
         <p>
           作品のこと、制作のこと、コラボレーションのこと。<br />お気軽にInstagramから声をかけてください。
@@ -2105,3 +2283,4 @@
     </script>
   </body>
 </html>
+
