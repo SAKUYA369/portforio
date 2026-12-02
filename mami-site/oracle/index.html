@@ -16,7 +16,7 @@ h1{font-size:clamp(21px,5.6vw,29px);line-height:1.6;font-weight:400;margin:0 0 1
 .art{display:block;width:min(80%,320px);aspect-ratio:1;margin:30px auto 24px;border:7px solid #fff7ed;border-radius:50%;object-fit:cover;box-shadow:0 12px 35px #c36a9999;outline:1px solid #d0a652}
 .action{display:inline-block;margin:25px 0 12px;border-radius:50px;padding:14px 28px;border:1px solid #cf9fa9;background:#fff9f4d9;text-decoration:none;font-size:15px;color:#704d6e;box-shadow:0 6px 20px #d88eaf59}
 .back{font-size:13px;text-underline-offset:5px;margin:8px 0;color:#76597e}.front{display:block;width:min(78%,280px);max-height:50vh;object-fit:contain;margin:22px auto 17px;border-radius:12px;box-shadow:0 12px 30px #b56f9f66}
-.message{width:100%;padding:23px 20px;border:1px solid #fff;border-radius:17px;background:#fffef9e8;box-shadow:0 12px 30px #da95b35c}.message h2{font-size:20px;color:#8b5b35;font-weight:400;line-height:1.6}.message p{font-size:15px;line-height:2.1}
+.message{width:100%;padding:23px 20px;border:1px solid #fff;border-radius:17px;background:#fffef9e8;box-shadow:0 12px 30px #da95b35c}.message h2{font-size:20px;color:#8b5b35;font-weight:400;line-height:1.6}.message p{font-size:clamp(16px,4.1vw,18px);line-height:2}
 @media(max-width:350px){.panel{padding-left:10px;padding-right:10px}.cards{gap:7px}.brand{font-size:10px}h1{font-size:21px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
@@ -325,4 +325,15 @@ html:not(.js-ready) #reset-deck {display:none}
   });
   shuffle();
 })();
-</script><script>window.addEventListener('hashchange',()=>{window.scrollTo(0,0)});</script></body></html>
+</script><script>
+window.addEventListener('hashchange',()=>{window.scrollTo(0,0)});
+const readableMessages={
+  1:'何も証明しなくていい。\n\n心に生まれた\n「やってみたい」を感じて。\n\n今日のあなたの色を、\nひとつ表現しよう。',
+  2:'青い空と、\n光を受ける新緑。\n\n「きれいだなぁ」と\n心が震える。\n\n今ここに生まれた喜びを、\nそのまま味わってみよう。',
+  3:'海底のような静けさの奥で、\n内側のエネルギーが\nじんわり湧く。\n\nその小さな熱を、\n今、感じてみよう。'
+};
+Object.entries(readableMessages).forEach(([id,message])=>{
+  const paragraph=document.querySelector('#msg-'+id+' .message p');
+  if(paragraph) paragraph.textContent=message;
+});
+</script></body></html>
