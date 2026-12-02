@@ -336,4 +336,12 @@ Object.entries(readableMessages).forEach(([id,message])=>{
   const paragraph=document.querySelector('#msg-'+id+' .message p');
   if(paragraph) paragraph.textContent=message;
 });
+document.addEventListener('error',event=>{
+  const image=event.target;
+  if(!(image instanceof HTMLImageElement)||image.dataset.retryDone)return;
+  image.dataset.retryDone='true';
+  const retryUrl=new URL(image.src,location.href);
+  retryUrl.searchParams.set('retry','1');
+  image.src=retryUrl.href;
+},true);
 </script></body></html>
